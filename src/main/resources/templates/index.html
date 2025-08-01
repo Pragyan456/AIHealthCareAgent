@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Healthcare Agent Appointment</title>
+    <meta charset="UTF-8">
+    <script>
+        function scheduleAppointment() {
+            const patientName = document.getElementById('patientName').value;
+            const doctorName = document.getElementById('doctorName').value;
+            const dateTime = document.getElementById('dateTime').value;
+            fetch('/api/agent/schedule', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ patientName, doctorName, dateTime })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerText = data.confirmation;
+            })
+            .catch(error => {
+                document.getElementById('result').innerText = 'Error: ' + error;
+            });
+        }
+    </script>
+</head>
+<body>
+    <h1>Schedule an Appointment</h1>
+    <form onsubmit="event.preventDefault(); scheduleAppointment();">
+        <label>Patient Name: <input type="text" id="patientName" required></label><br>
+        <label>Doctor Name: <input type="text" id="doctorName" required></label><br>
+        <label>Date & Time: <input type="datetime-local" id="dateTime" required></label><br>
+        <button type="submit">Schedule</button>
+    </form>
+    <div id="result" style="margin-top:20px;"></div>
+</body>
+</html>
+
